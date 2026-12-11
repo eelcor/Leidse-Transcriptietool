@@ -14,6 +14,7 @@ docker-compose.override.yml
 .claude/
 certs/*.pem
 certs/*.key
+certs/recorder/
 
 # Lokale test-/voorbeeldopnames (bevatten echte namen -> NOOIT committen).
 samples/

@@ -52,6 +52,9 @@ services:
     volumes:
       - audiodata:/data
       - ./PROMPTS.md:/app/PROMPTS.md:ro
+      # Sleutel voor versleutelde opnames van de hardware-recorder (age-keygen -pq), niet in git.
+      # Zie DEVICE_AGE_IDENTITY in .env.example. Ontbreekt hij, dan worden *.wav.age geweigerd.
+      - ./certs/recorder:/run/recorder:ro
       # Woordenlijsten (plugin-structuur): één bestand per glossary. Elke organisatie kan hier
       # eigen .txt/.md-bestanden neerzetten; de app leest ze via GET /api/glossaries. Alleen-lezen.
       - ./glossaries:/glossaries:ro

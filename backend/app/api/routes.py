@@ -25,7 +25,7 @@ from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
 
-from .. import prompts, queue, stats, storage
+from .. import device_crypto, prompts, queue, stats, storage
 from ..config import get_settings
 from ..db import get_db
 from ..models import Diarization, DiarizationStatus, Report, ReportStatus, Session, SessionStatus
@@ -340,6 +340,17 @@ def _max_upload_bytes_for(obj: Session) -> int:
     return s.device_max_upload_bytes if obj.source == "device" else s.max_upload_bytes
 
 
+@router.get("/device/age-recipient")
+async def device_age_recipient() -> dict:
+    """Publieke sleutel waarnaar de recorder opnames versleutelt, zodat deze server ze na een
+    WiFi-upload kan ontsleutelen. Openbaar: het is een publieke sleutel. De app zet hem via USB
+    op de recorder en toont de vingerafdruk (zelfde berekening als de recorder)."""
+    r = device_crypto.recipient()
+    if r is None:
+        raise HTTPException(status_code=404, detail="Deze server ontvangt geen versleutelde opnames.")
+    return {"recipient": r, "fingerprint": device_crypto.fingerprint(r)}
+
+
 @router.post("/sessions", response_model=CreateSessionResponse)
 async def create_session(request: Request, db: AsyncSession = Depends(get_db)) -> CreateSessionResponse:
     is_device = _is_device_request(request)
@@ -413,6 +424,21 @@ async def complete_upload(session_id: str, db: AsyncSession = Depends(get_db)) -
     raw = storage.raw_audio_path(session_id)
     if not raw.exists() or raw.stat().st_size == 0:
         raise HTTPException(status_code=400, detail="Geen audio ontvangen.")
+
+    # Versleutelde opname van de recorder (*.wav.age): hier ontsleutelen, zodat de rest van de
+    # keten (worker, afspelen, download) gewoon de WAV ziet. Alleen voor apparaat-sessies.
+    if obj.source == "device" and device_crypto.is_age(raw):
+        dec = raw.with_name("raw.dec")
+        try:
+            res = await asyncio.to_thread(device_crypto.decrypt_wav, raw, dec)
+        except device_crypto.DecryptError as e:
+            raise HTTPException(status_code=422, detail=str(e))
+        os.replace(dec, raw)
+        if obj.audio_filename and obj.audio_filename.endswith(".age"):
+            obj.audio_filename = obj.audio_filename[: -len(".age")]
+        obj.audio_mime = "audio/wav"
+        if res.truncated:
+            print(f"[device] {session_id}: opname was afgekapt, {res.bytes} bytes behouden", flush=True)
 
     obj.audio_path = str(raw)
     obj.audio_bytes = raw.stat().st_size

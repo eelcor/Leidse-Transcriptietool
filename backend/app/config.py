@@ -27,6 +27,9 @@ class Settings(BaseSettings):
     # Leeg token = apparaat-uploads uit (een meegestuurde token geeft dan 401).
     device_upload_token: str = ""
     device_max_upload_mb: int = 2048          # ≈ 9 uur stereo-WAV
+    # Versleutelde opnames van de recorder (*.wav.age, post-quantum age): het sleutelbestand
+    # van deze server (age-keygen -pq). Bestaat het niet, dan worden ze geweigerd (422).
+    device_age_identity: str = "/run/recorder/recorder-age.key"
     default_language: str = "nl"
     # ASR-audio-optimalisatie (hoogdoorlaat + loudness-normalisatie) standaard aan.
     audio_optimize_default: bool = True
