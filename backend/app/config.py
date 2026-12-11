@@ -21,6 +21,12 @@ class Settings(BaseSettings):
 
     # --- Uploadlimieten ---
     max_upload_mb: int = 200
+    # Hardware-recorder: ruwe WAV is ~10× groter dan de Opus-opname van de browser
+    # (stereo 16 kHz/16-bit ≈ 230 MB per uur). Een sessie die met een geldige
+    # X-Device-Token is aangemaakt krijgt daarom een eigen, hogere limiet.
+    # Leeg token = apparaat-uploads uit (een meegestuurde token geeft dan 401).
+    device_upload_token: str = ""
+    device_max_upload_mb: int = 2048          # ≈ 9 uur stereo-WAV
     default_language: str = "nl"
     # ASR-audio-optimalisatie (hoogdoorlaat + loudness-normalisatie) standaard aan.
     audio_optimize_default: bool = True
@@ -113,6 +119,10 @@ class Settings(BaseSettings):
     @property
     def max_upload_bytes(self) -> int:
         return self.max_upload_mb * 1024 * 1024
+
+    @property
+    def device_max_upload_bytes(self) -> int:
+        return self.device_max_upload_mb * 1024 * 1024
 
 
 @lru_cache

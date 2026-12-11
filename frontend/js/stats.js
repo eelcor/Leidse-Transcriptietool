@@ -94,7 +94,7 @@ async function main() {
   });
 
   // Gebruik
-  hbars('#source', d.source, { label: (k) => (k === 'record' ? 'Opname' : 'Upload') });
+  hbars('#source', d.source, { label: (k) => ({ record: 'Opname', device: 'Apparaat' }[k] || 'Upload') });
   hbars('#formats', d.formats);
   hbars('#report-modes', d.report_modes, { label: modeLabel });
   hbars('#languages', d.languages, { label: (k) => k.toUpperCase() });

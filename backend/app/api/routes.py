@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import asyncio
 import hashlib
+import hmac
 import json
 import os
 import re
@@ -317,8 +318,31 @@ async def get_wait(db: AsyncSession = Depends(get_db)) -> dict:
 # --------------------------------------------------------------------------
 # Sessie aanmaken + chunked upload
 # --------------------------------------------------------------------------
+def _is_device_request(request: Request) -> bool:
+    """True als het verzoek een geldige X-Device-Token draagt (hardware-recorder).
+
+    Geen header -> False (gewone browser-opname). Een header die niet klopt, of een
+    token terwijl er op de server geen is ingesteld -> 401, zodat een verkeerd
+    geconfigureerd apparaat niet stil terugvalt op de lage limiet. Bewust een eigen
+    header i.p.v. Authorization: een front-proxy met Basic-auth zou die anders raken.
+    """
+    presented = request.headers.get("x-device-token")
+    if presented is None:
+        return False
+    token = get_settings().device_upload_token
+    if not token or not hmac.compare_digest(presented.encode(), token.encode()):
+        raise HTTPException(status_code=401, detail="Ongeldige apparaat-token.")
+    return True
+
+
+def _max_upload_bytes_for(obj: Session) -> int:
+    s = get_settings()
+    return s.device_max_upload_bytes if obj.source == "device" else s.max_upload_bytes
+
+
 @router.post("/sessions", response_model=CreateSessionResponse)
 async def create_session(request: Request, db: AsyncSession = Depends(get_db)) -> CreateSessionResponse:
+    is_device = _is_device_request(request)
     body = {}
     try:
         body = await request.json()
@@ -341,7 +365,7 @@ async def create_session(request: Request, db: AsyncSession = Depends(get_db)) -
         language=language,
         optimize_audio=bool(optimize),
         auto_report=auto_report,
-        source="record",
+        source="device" if is_device else "record",
         created_at=now,
         updated_at=now,
     )
@@ -359,7 +383,7 @@ async def upload_chunk(session_id: str, request: Request, db: AsyncSession = Dep
     if obj.status not in (SessionStatus.CREATED,):
         raise HTTPException(status_code=409, detail="Upload is al afgerond.")
 
-    max_bytes = get_settings().max_upload_bytes
+    max_bytes = _max_upload_bytes_for(obj)
     data = await request.body()
     current = storage.raw_audio_path(session_id)
     current_size = current.stat().st_size if current.exists() else 0
@@ -396,7 +420,7 @@ async def complete_upload(session_id: str, db: AsyncSession = Depends(get_db)) -
     obj.status = SessionStatus.QUEUED
     obj.updated_at = _now()
     await stats.record_event(
-        db, "created", source="record", audio_format=obj.audio_format,
+        db, "created", source=obj.source or "record", audio_format=obj.audio_format,
         audio_bytes=obj.audio_bytes, language=obj.language,
         report_mode=stats.report_mode(obj.auto_report),
     )
