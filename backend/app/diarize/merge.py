@@ -177,8 +177,12 @@ def pick_speaker_clips(segments: list[dict], target: float = 4.0, max_gap: float
     """Kies per spreker een goed hoorbaar fragment: het LANGSTE aaneengesloten stuk spraak
     (opeenvolgende woorden < max_gap uit elkaar), en daarvan tot `target` seconden vanaf het
     begin van dat stuk. Zo begint de clip op een heldere woord-inzet i.p.v. een zachte aanloop
-    of een overlap. Retour: {SPREKER_X: [start, end]}. Puur en testbaar."""
+    of een overlap. Retour: {SPREKER_X: [start, end]}. Puur en testbaar.
+
+    Hele segmenten zonder woordtijden (`whole_segment`) hebben grove tijden, die ook stilte kunnen
+    beslaan; die tellen alleen voor een spreker die verder geen woorden heeft."""
     by_spk: dict[str, list[tuple[float, float]]] = {}
+    coarse: dict[str, list[tuple[float, float]]] = {}
     for seg in segments:
         spk = seg.get("speaker")
         if not spk:
@@ -186,7 +190,9 @@ def pick_speaker_clips(segments: list[dict], target: float = 4.0, max_gap: float
         for w in seg.get("words") or []:
             ws, we = w.get("start"), w.get("end")
             if ws is not None and we is not None:
-                by_spk.setdefault(spk, []).append((ws, we))
+                (coarse if w.get("whole_segment") else by_spk).setdefault(spk, []).append((ws, we))
+    for spk, spans in coarse.items():
+        by_spk.setdefault(spk, spans)
 
     clips: dict[str, list[float]] = {}
     for spk, words in by_spk.items():

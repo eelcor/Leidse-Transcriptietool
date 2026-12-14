@@ -132,3 +132,15 @@ class PyannoteDiarizeBackend(DiarizeBackend):
         for segment, _track, speaker in annotation.itertracks(yield_label=True):
             turns.append(SpeakerTurn(start=float(segment.start), end=float(segment.end), speaker=str(speaker)))
         return turns
+
+    def release_memory(self) -> None:
+        """PyTorch houdt vrijgekomen GPU-geheugen in een eigen cache. Op een kaart die met de
+        STT-worker gedeeld wordt, loopt de volgende transcriptie dan vast op geheugentekort."""
+        if self._pipeline is None or not self._device.startswith("cuda"):
+            return
+        import gc
+
+        import torch
+
+        gc.collect()  # tensors in verwijzingscirkels (bv. via de traceback van een mislukte taak)
+        torch.cuda.empty_cache()

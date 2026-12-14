@@ -47,7 +47,14 @@ async def diarize_session(ctx: dict, session_id: str, diar_id: str) -> str:
     sem = ctx.get("diarize_semaphore")
     backend = get_diarize_backend()
     async with (sem or nullcontext()):  # begrens gelijktijdige diarisatie (VRAM-bescherming)
-        result = await run_diarization(maker, session_id, diar_id, backend)
+        try:
+            result = await run_diarization(maker, session_id, diar_id, backend)
+        finally:
+            # Pas hier, niet in de backend: na een fout zijn de tensors dan ook echt losgelaten.
+            try:
+                backend.release_memory()
+            except Exception:
+                log.exception("GPU-geheugen vrijgeven na diarisatie mislukt.")
     # Ongeacht de uitkomst: het (vooraf gevraagde) verslag alsnog inplannen.
     await _enqueue_auto_report(diar_id)
     return result

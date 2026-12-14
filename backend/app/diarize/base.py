@@ -36,3 +36,6 @@ class DiarizeBackend(Protocol):
     def diarize(
         self, wav_path: str, min_speakers: int | None = None, max_speakers: int | None = None
     ) -> list[SpeakerTurn]: ...
+
+    def release_memory(self) -> None:
+        """Geef na een taak GPU-geheugen terug dat niet meer nodig is; het model blijft geladen."""

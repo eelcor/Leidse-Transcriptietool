@@ -27,10 +27,19 @@ def _now() -> datetime:
 
 
 def _flatten_words(segments: list[dict] | None) -> list[dict]:
-    """Plat de woord-timestamps uit de STT-segments (sessions.segments) tot één lijst."""
+    """Plat de woord-timestamps uit de STT-segments (sessions.segments) tot één lijst.
+
+    Een segment met tekst maar zonder woordtijden (de STT kon het niet uitlijnen) telt mee als één
+    'woord' met de segmenttijden, anders valt die tekst weg uit de sprekerweergave en het verslag.
+    `whole_segment` markeert dat de tijden grof zijn (zie pick_speaker_clips)."""
     words: list[dict] = []
     for seg in segments or []:
-        words.extend(seg.get("words") or [])
+        seg_words = seg.get("words")
+        if seg_words:
+            words.extend(seg_words)
+        elif (seg.get("text") or "").strip():
+            words.append({"start": seg.get("start"), "end": seg.get("end"), "text": seg["text"],
+                          "probability": None, "whole_segment": True})
     return words
 
 
