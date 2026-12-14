@@ -46,6 +46,20 @@ def append_chunk(session_id: str, data: bytes) -> int:
     return path.stat().st_size
 
 
+def list_session_dirs() -> dict[str, float]:
+    """Alle sessiemappen met het tijdstip (epoch) van de laatste wijziging in de map."""
+    out: dict[str, float] = {}
+    if not _base().exists():
+        return out
+    for d in _base().iterdir():
+        try:
+            if d.is_dir():
+                out[d.name] = max(p.stat().st_mtime for p in (d, *d.iterdir()))
+        except FileNotFoundError:
+            continue  # intussen verwijderd
+    return out
+
+
 def delete_session_files(session_id: str) -> None:
     d = session_dir(session_id)
     if d.exists():

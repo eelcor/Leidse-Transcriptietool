@@ -396,6 +396,13 @@ async def upload_chunk(session_id: str, request: Request, db: AsyncSession = Dep
 
     max_bytes = _max_upload_bytes_for(obj)
     data = await request.body()
+    # Tijdens het ontvangen kan de sessie zijn weggegooid of afgerond. Opnieuw kijken, anders
+    # maakt deze late chunk de verwijderde map weer aan en blijft de audio achter.
+    status = (await db.execute(select(Session.status).where(Session.id == session_id))).scalar_one_or_none()
+    if status is None:
+        raise HTTPException(status_code=404, detail="Sessie niet gevonden of verlopen.")
+    if status != SessionStatus.CREATED:
+        raise HTTPException(status_code=409, detail="Upload is al afgerond.")
     current = storage.raw_audio_path(session_id)
     current_size = current.stat().st_size if current.exists() else 0
     if current_size + len(data) > max_bytes:

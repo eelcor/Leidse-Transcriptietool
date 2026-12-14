@@ -490,4 +490,4 @@ ALTER TABLE sessions ADD COLUMN IF NOT EXISTS audio_format varchar(16);
 
 Audio/transcript/verslag staan in het `audiodata`-volume en in Postgres, en worden
 automatisch verwijderd **2 werkdagen na de verwerking** (weekend telt niet mee) door
-de `cleanup`-service. Geen persoonsgegevens, geen tracking, minimale logging.
+de `cleanup`-service; niet-afgeronde en mislukte opnames 2 werkdagen na de laatste activiteit. Geen persoonsgegevens, geen tracking, minimale logging.

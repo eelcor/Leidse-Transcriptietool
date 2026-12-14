@@ -104,7 +104,7 @@ net zo laagdrempelig is. En heb je geen dictafoon of memorecorder? Dan doe je he
     ▼                                        │  → transcript (+timestamps)
   db  (Postgres: sessies/jobs/verslagen)     │  LLM-verslag via OpenAI-compat. endpoint
                                              ▼
-  cleanup (scheduler)  ── verwijdert sessies na expires_at (werkdag-bewust)
+  cleanup (scheduler)  ── verwijdert verlopen en niet-afgeronde sessies (werkdag-bewust)
 ```
 
 De **wachtrij** ontkoppelt de webrequest van de zware verwerking. Dit is de
@@ -244,6 +244,10 @@ De tests draaien zonder Redis/GPU: SQLite + een nep-queue.
   daarna bestanden én DB-rijen hard. Weekenden tellen niet mee (klaar op vrijdag →
   verloopt dinsdag). Feestdagen zijn bewust niet meegenomen (uitbreidbaar in
   `app/workdays.py`).
+  Opnames die **niet zijn afgerond** (bv. tabblad gesloten) of waarvan de verwerking is
+  **mislukt**, en losse audiomappen zonder sessie, verdwijnen 2 werkdagen na de laatste
+  activiteit. Vooraf bekijken wat er weg zou gaan:
+  `docker compose exec cleanup python -m cleanup.cleanup --dry-run`.
 - **Anonieme statistieken:** het dashboard (`/stats.html`) toont alleen geaggregeerde,
   niet-herleidbare cijfers uit de `stat_events`-tabel — **geen IP's, geen bestandsnamen,
   geen transcript-inhoud, geen koppeling naar een persoon**; alleen tellingen, tijdstippen,
