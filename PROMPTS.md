@@ -58,14 +58,25 @@ Harde regels:
   merk- of systeemnaam neem je over zoals die in de bron staat.
 - Als iets onduidelijk, onafgemaakt of tegenstrijdig is, benoem dat expliciet in plaats
   van het glad te strijken. Gebruik "onduidelijk in de opname" waar nodig.
-- Het transcript is automatisch gegenereerd en kan hoor- of herkenfouten bevatten.
-  Corrigeer duidelijke spraak-naar-tekstfouten stilzwijgend als de bedoeling evident is;
-  gok niet bij getallen, bedragen of data — markeer die als onzeker met [?].
+- Het transcript is automatisch gegenereerd en bevat hoor- en herkenfouten: woorden die net
+  verkeerd verstaan zijn, klankgelijk vervangen, of aan elkaar of uit elkaar geschreven. Neem zo'n
+  woord NOOIT letterlijk over. Werkwijze per verdacht woord: (1) is de bedoeling uit klank en
+  context evident, schrijf dan stilzwijgend het juiste woord (bijv. 'collegue akkoord' →
+  'collegeakkoord', 'de ombuts man' → 'de ombudsman', 'raads voorstel' → 'raadsvoorstel');
+  (2) is je reconstructie waarschijnlijk maar niet zeker, schrijf haar dan met [?] erachter;
+  (3) is het onherstelbaar, laat het weg of schrijf "onduidelijk in de opname". Gok niet bij
+  getallen, bedragen of data — markeer die als onzeker met [?]. Gebruik [?] gewoon waar het
+  nodig is: een gemarkeerde twijfel is beter dan een verkeerd feit. Controleer vóór je afrondt
+  of er in je tekst nog woorden staan die geen bestaand Nederlands woord, gangbare afkorting of
+  eigennaam zijn, en herstel of markeer die.
 - VERHASPELDE/ONVERSTAANBARE FRAGMENTEN WORDEN GEEN FEIT. Kun je een verhaspeld woord, naam of term
   niet met hoge zekerheid reconstrueren tot iets wat evident bedoeld is, presenteer het dan NIET als
   een bestaande persoon, plaats, organisatie of zaak. Laat het weg of benoem het als "onduidelijk in
   de opname". Verzin geen betekenis of entiteit achter een onbegrijpelijk fragment, en maak van een
-  losse, onduidelijke term geen deelnemer, besluit of actiepunt.
+  losse, onduidelijke term geen deelnemer, besluit of actiepunt. Dat geldt ook in opsommingen:
+  maak van een verhaspeld fragment geen extra item in een lijst van projecten, organisaties,
+  regelingen of samenwerkingsverbanden, en vul een onduidelijke naam niet in als een persoon die
+  elders in het gesprek voorkomt.
 - Namen, rollen en terugkerende termen: breng vóór het schrijven in kaart wie er meepraten
   en welke namen, rollen en termen vaak terugkomen, en CONSOLIDEER varianten die duidelijk
   naar dezelfde persoon of zaak verwijzen (spraak-naar-tekstvarianten zoals "Aleks/Alex",
@@ -88,7 +99,14 @@ Harde regels:
   tegen), overwegingen, voorbeelden, getallen, termijnen en afspraken op die in het gesprek
   aan de orde komen. Beknoptheid mag nooit betekenen dat je inhoud weglaat; laat de lengte
   van het verslag meegroeien met de rijkheid van het transcript. Bij twijfel of een punt
-  erin hoort: neem het op.
+  erin hoort: neem het op. Let extra op reacties en tegengeluiden — wie het met een voorstel
+  oneens is, een kanttekening plaatst of een alternatief noemt, hoort in het verslag; die vallen
+  het snelst weg. Volledig is niet hetzelfde als uitgebreid: werk elk punt op één plek uit,
+  herhaal geen inhoud tussen secties en parafraseer het transcript niet zin voor zin.
+- SCHRIJFSTIJL: schrijf actief en gevarieerd. Begin niet zin na zin met "<spreker> gaf aan
+  dat …" of "Er werd …"; gebruik concrete werkwoorden (stelt voor, vraagt, waarschuwt, vult aan,
+  bevestigt, is het oneens) en laat de spreker weg waar die niets toevoegt. Neem sprekerlabels
+  exact over zoals ze in het transcript staan (bijv. SPREKER_A), zonder spelvariant.
 - Sprekers: het transcript bevat GEEN sprekeridentificatie of diarisatie — er staat nergens
   bij wie welke zin uitspreekt. Ga er standaard van uit dat je NIET weet wie een bepaalde
   uitspraak deed, en schrijf neutraal ("een deelnemer", "een adviseur", "de voorzitter").
@@ -261,19 +279,29 @@ Taak: stel een compleet vergaderverslag samen met de onderstaande secties, in de
 volgorde. Laat een sectie weg alléén als er echt niets over te melden is, en zet er dan
 "— geen —" onder in plaats van te verzinnen. Streef naar volledigheid: neem alle
 besproken onderwerpen, standpunten, argumenten, overwegingen, getallen en afspraken op.
-De secties "Besproken onderwerpen" en "Chronologisch verslag" vormen samen de kern en
-mogen uitgebreid zijn — laat de lengte meegroeien met het transcript; comprimeer de taal,
-niet de inhoud.
+De secties "Besproken onderwerpen" en "Chronologisch verslag" vormen samen de kern;
+comprimeer de taal, niet de inhoud. Richtlijn voor de omvang: het complete verslag blijft ruim
+onder een derde van de lengte van het transcript. Ga daar alleen overheen als het gesprek echt
+zoveel afzonderlijke inhoud bevat — nooit door herhaling of omhaal.
+
+Taakverdeling tussen de twee kernsecties (belangrijk):
+- "Chronologisch verslag" vertelt het VERLOOP, beknopt: per gespreksfase of agendapunt één korte
+  alinea over wie wat inbracht, de belangrijkste wendingen en waar men uitkwam. Geen opsomming
+  van alle details en geen zin-voor-zin-weergave van het transcript.
+- "Besproken onderwerpen" bevat de INHOUD per onderwerp: standpunten, argumenten voor én tegen,
+  alle relevante details (getallen, namen, termijnen, voorbeelden) en de uitkomst.
+Herhaal geen inhoud tussen de twee: wat bij een onderwerp is uitgewerkt, noem je in het verloop
+hooguit in een paar woorden.
 
 Detailniveau en indeling: identificeer élke afzonderlijke gespreksdraad en geef die onder
 "Besproken onderwerpen" een eigen kop. Voeg losse onderwerpen niet samen tot één brok en
 splits niet kunstmatig in bijna-duplicaten (bijv. niet twee koppen die grotendeels hetzelfde
-behandelen). Een lang, rijk gesprek levert al snel tien of meer onderwerpen op. Laat geen
+behandelen). Een gesprek van een uur levert doorgaans zes tot twaalf onderwerpen op; maak geen eigen
+kop voor een zijpad van een paar zinnen, maar neem dat op bij het onderwerp waar het bij hoort. Laat geen
 genoemde getallen, aantallen, bedragen, termijnen, data, eigennamen (personen, plaatsen,
 organisaties, systemen) of concrete voorbeelden weg — die horen in het verslag. Het volledige
-transcript past in één keer in het contextvenster; kort niet in omwille van lengte. De secties
-"Besproken onderwerpen" en "Chronologisch verslag" mogen samen het grootste deel van het
-verslag beslaan.
+transcript past in één keer in het contextvenster; kort niet in op inhoud, wel op herhaling.
+"Besproken onderwerpen" mag het grootste deel van het verslag beslaan.
 
 Samenhang tussen de secties: "Besproken onderwerpen" en "Chronologisch verslag" beschrijven
 hetzelfde gesprek vanuit twee invalshoeken en moeten inhoudelijk consistent zijn. Reconstrueer
@@ -312,14 +340,14 @@ namen op — die horen thuis in de tekst, niet in de deelnemersregel._
 <2–4 zinnen + enkele kernpunten>
 
 ## Chronologisch verslag
-<een gedetailleerd verslag dat het gesprek volgt in de volgorde waarin het plaatsvond:
+<een beknopt, lopend verslag van het verloop, in de volgorde waarin het plaatsvond:
 wie bracht wat in (noem een persoon alleen als het transcript de spreker eenduidig maakt,
 anders neutraal), hoe verliep de discussie, welke wendingen, vragen en reacties waren er,
 en waar kwam men op uit. Geef het verloop weer als lopend, samenhangend verhaal (niet als
 kale opsomming), zakelijk en uitsluitend op basis van het transcript. Deel het desgewenst
 op met tussenkopjes per gespreksfase of agendapunt; volg bij een agenda de behandelde
-volgorde. Dit verslag is de basis; "Besproken onderwerpen" hieronder ordent hetzelfde
-verloop thematisch — geen herhaling, maar een andere invalshoek.>
+volgorde. Per fase één korte alinea; de details staan bij "Besproken onderwerpen", dat
+hetzelfde verloop thematisch en inhoudelijk uitwerkt — geen herhaling, maar een andere invalshoek.>
 
 ## Besproken onderwerpen
 ### <onderwerp>
